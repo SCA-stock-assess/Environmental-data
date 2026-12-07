@@ -171,7 +171,7 @@ hs <- with(
 
 # set date range for plots.
   max_jul <- max(hs$julian)
-  min_jul <- max_jul - 80
+  min_jul <- max_jul - 200
 
 
 # Define colour palette for DO (requires max DO value from hs)
@@ -386,7 +386,7 @@ idx_p <- ts_p_fn(idx, "hold_idx", min_jul,max_jul) +
     limits = c(max(idx$value), min(idx$value))
   # )
 )+
-  scale_x_date(limits = as.Date(c("2025-04-01", NA))) #only look at data from April 1 2025
+  scale_x_date(limits = as.Date(c("2026-04-01", NA))) #only look at data from April 1 2025
 
 idx_p[["layers"]][[3]][["aes_params"]][["binwidth"]] <- 1 # Change contour spacing
 

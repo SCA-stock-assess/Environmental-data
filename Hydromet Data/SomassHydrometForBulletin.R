@@ -324,7 +324,7 @@ comp_plot <- ggplot(hist_sum_plot, aes(x = date, y = mean)) +
   coord_cartesian(
     xlim = c(
       as.Date(paste0(curr_yr, "-04-01")),
-      as.Date(paste0(curr_yr, "-10-30"))
+      as.Date(paste0(curr_yr, "-11-8"))
     )
   ) +
   labs(y = NULL, x = NULL) +
