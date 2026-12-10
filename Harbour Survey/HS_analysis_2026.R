@@ -171,7 +171,7 @@ hs <- with(
 
 # set date range for plots.
   max_jul <- max(hs$julian)
-  min_jul <- max_jul - 200
+  min_jul <- max_jul - 330
 
 
 # Define colour palette for DO (requires max DO value from hs)
@@ -236,11 +236,11 @@ ts_p_fn <- function(df, hs_var, min_julian, max_julian) {
     geom_point(
       data = hs0 |> 
         filter(between(julian, min_julian, max_julian)) |> # Truncate raw data
-        drop_na(salinity:do_sat), 
+        drop_na(temp, salinity, do_mgl),
       aes(x = date, y = depth),
-      size = 0.2, 
-      alpha = 0.15,
-      shape = 8
+      size = 0.3, 
+      alpha = 0.25,
+      shape = 15
     ) +
     scale_fill_distiller(
       palette="RdYlGn", name = "Temperature (°C)",
@@ -252,7 +252,7 @@ ts_p_fn <- function(df, hs_var, min_julian, max_julian) {
     labs(y = "Depth (m)", x = NULL) +
     scale_y_reverse(expand = c(0,0), labels = as.integer) +
     scale_x_date(
-      limits = as.Date(c("2026-05-01", max_julian)), #add limits so it only stays within 2026
+      limits = as.Date(c("2026-01-01", max_julian)), #add limits so it only stays within 2026
       expand = c(0,0), 
       breaks = "2 weeks", 
       date_labels = "%d %b"
@@ -324,7 +324,7 @@ summary_table
     breaks = c(0, 4, 8, 12),
     values = scales::rescale(do_pal$value, to = c(0, 1))
   ) +
-  scale_x_date(limits = as.Date(c("2026-04-01", NA)))) #Only look at April 1 onward (or May if you would prefer)
+  scale_x_date(limits = as.Date(c("2026-01-01", NA)))) #Only look at April 1 onward (or May if you would prefer)
 
 
 # Custom palette for salinity, per Howard's request
@@ -386,7 +386,7 @@ idx_p <- ts_p_fn(idx, "hold_idx", min_jul,max_jul) +
     limits = c(max(idx$value), min(idx$value))
   # )
 )+
-  scale_x_date(limits = as.Date(c("2026-04-01", NA))) #only look at data from April 1 2025
+  scale_x_date(limits = as.Date(c("2026-01-01", NA))) #only look at data from April 1 2025
 
 idx_p[["layers"]][[3]][["aes_params"]][["binwidth"]] <- 1 # Change contour spacing
 
@@ -415,9 +415,9 @@ idxcat_p <- ts_p_fn(idx_c, "idx_cat", min_jul, max_jul) +
   # )
 )+
   scale_x_date(
-    limits = as.Date(c("2026-04-01", NA)),
+    limits = as.Date(c("2026-01-01", NA)),
     breaks = seq(
-      from = as.Date("2026-04-01"),
+      from = as.Date("2021-04-01"),
       to = max(idx_c$date, na.rm = TRUE),
       by = "1 month"
     ),
@@ -580,7 +580,7 @@ options(error = NULL)
 
 
 max_jul <- max(hs$julian)
-min_jul <- 150 #max_jul - 60
+min_jul <- 6 #max_jul - 60
 
 julian_sample_date <- max_jul 
 
