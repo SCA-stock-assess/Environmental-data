@@ -46,7 +46,7 @@ data_dir <- here::here("Harbour Survey", "raw data", curr_yr)   # same folder as
 plot_dir <- here::here("Harbour Survey", "plots")
 
 # Time-series window (applies to every time-series plot).
-ts_start <- as.Date("2026-01-01")  # first date shown
+ts_start <- as.Date("2026-04-01")  # first date shown
 ts_end   <- NA                     # last date shown; NA = date of the latest survey
 ts_date_breaks <- "1 month"        # x-axis tick spacing, e.g. "2 weeks", "1 month"
 ts_date_labels <- "%b"             # tick label format, e.g. "%d %b" for "14 Sep"
@@ -56,7 +56,7 @@ xs_date <- NA
 
 # Weekly summary (in-season bulletin)
 summary_days <- 7   # summary covers the N days up to and including the latest survey
-halocline_m  <- 5   # summarise depths at or below this (m); approximate halocline
+# (halocline_m is set in section 6, right after the salinity plot)
 
 # Animation window (only used if make_animation = TRUE)
 anim_start <- as.Date("2026-03-31")
@@ -64,12 +64,11 @@ anim_end   <- as.Date("2026-10-31")
 
 # On/off switches
 save_plots       <- TRUE   # write PNGs to plot_dir
-make_extra_plots <- TRUE  # also draw temperature and salinity time series
+make_extra_plots <- TRUE# also draw the temperature time series
 make_animation   <- FALSE  # animated index cross-section (slow: ~1 frame per survey)
 
 
 # 1. Packages -----------------------------------------------------------------
-
 
 library(here)
 library(readxl)
@@ -402,11 +401,20 @@ temp_surf <- intp_time_all("temp")
 if (make_extra_plots) {
    (temp_ts_plot <- plot_ts(temp_surf, fill_temp, contour_bw = 2))
    save_plot(temp_ts_plot, "time series temperature", width = 9, height = 7)
-   
-   sal_surf <- intp_time_all("salinity") |> mutate(value = pmax(value, 0))
-   (sal_ts_plot <- plot_ts(sal_surf, fill_sal, contour_bw = 5))
-   save_plot(sal_ts_plot, "time series salinity", width = 9, height = 7)
 }
+
+# Salinity: always drawn, because it is used to choose the halocline below.
+# Negative salinity from interpolation overshoot is set to 0.
+sal_surf <- intp_time_all("salinity") |> mutate(value = pmax(value, 0))
+sal_ts_plot <- plot_ts(sal_surf, fill_sal, contour_bw = 5)
+sal_ts_plot
+save_plot(sal_ts_plot, "time series salinity", width = 9, height = 7)
+
+# >>> SET THE HALOCLINE HERE <<<
+# Look at the salinity plot above (recent surveys, right-hand side) and set
+# the depth where salinity rises sharply. The weekly summary in section 7
+# uses only depths at or below this value.
+halocline_m <- 5   # metres; approximate halocline
 
 
 # 7. Weekly summary (in-season bulletin) --------------------------------------
